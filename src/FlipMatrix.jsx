@@ -47,9 +47,9 @@ export default function FlipMatrix() {
               <FlipDigit
                 key={`${r}-${c}`}
                 value={ch}
-                width={40}
-                height={52}
-                fontSize={26}
+                width={44}
+                height={57}
+                fontSize={29}
               />
             ))}
           </div>

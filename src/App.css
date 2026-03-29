@@ -241,3 +241,20 @@ body {
   white-space: nowrap;
   font-family: 'Courier New', monospace;
 }
+
+.app-footer {
+  margin-top: 50px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.app-footer a {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.app-footer a:hover {
+  color: #222;
+}

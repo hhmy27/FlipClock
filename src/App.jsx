@@ -9,6 +9,11 @@ function App() {
       <FlipClock />
       <div className="section-divider" />
       <FlipMatrix />
+      <footer className="app-footer">
+        <a href="https://www.xiaohongshu.com/user/profile/5f9128be00000000010091e7" target="_blank" rel="noopener noreferrer">
+          向您问好 —— 海明Dev
+        </a>
+      </footer>
     </div>
   )
 }
