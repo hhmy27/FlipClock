@@ -1,0 +1,243 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --digit-bg: #222;
+  --digit-bg-dark: #111;
+  --digit-text: #fff;
+  --card-radius: 6px;
+}
+
+body {
+  background: #fff;
+  color: #222;
+  font-family: 'Courier New', 'SF Mono', 'Fira Code', monospace;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.app-title {
+  font-size: 13px;
+  letter-spacing: 10px;
+  color: #aaa;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.section-divider {
+  width: 60%;
+  height: 1px;
+  background: #e0e0e0;
+  margin: 40px 0;
+}
+
+/* ===== FlipClock ===== */
+.flip-clock-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.flip-clock {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.clock-labels {
+  display: flex;
+  gap: 0;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #bbb;
+}
+
+.clock-labels span {
+  text-transform: uppercase;
+}
+
+/* ===== FlipDigit ===== */
+.flip-digit {
+  position: relative;
+  perspective: 300px;
+  flex-shrink: 0;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.flip-top,
+.flip-bottom {
+  overflow: hidden;
+}
+
+.flip-text {
+  text-align: center;
+  font-weight: 700;
+  font-family: 'Courier New', 'SF Mono', monospace;
+  color: var(--digit-text);
+}
+
+.flip-top {
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+  background: var(--digit-bg);
+}
+
+.flip-bottom {
+  border-radius: 0 0 var(--card-radius) var(--card-radius);
+  background: var(--digit-bg-dark);
+}
+
+.flip-divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #000;
+  z-index: 10;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
+}
+
+.flip-top-flip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  z-index: 5;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+  background: var(--digit-bg);
+  transform-origin: bottom center;
+  animation: flipTop 0.3s ease-in forwards;
+  backface-visibility: hidden;
+}
+
+.flip-top-flip .flip-text {
+  color: var(--digit-text);
+}
+
+.flip-bottom-flip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  z-index: 5;
+  border-radius: 0 0 var(--card-radius) var(--card-radius);
+  background: var(--digit-bg-dark);
+  transform-origin: top center;
+  animation: flipBottom 0.3s 0.3s ease-out forwards;
+  backface-visibility: hidden;
+  transform: rotateX(90deg);
+}
+
+.flip-bottom-flip .flip-text {
+  color: var(--digit-text);
+}
+
+@keyframes flipTop {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-90deg); }
+}
+
+@keyframes flipBottom {
+  0% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+/* ===== FlipMatrix ===== */
+.flip-matrix-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.matrix-title {
+  font-size: 13px;
+  letter-spacing: 8px;
+  color: #aaa;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.flip-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.matrix-row {
+  display: flex;
+  gap: 4px;
+}
+
+.matrix-input-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 660px;
+}
+
+.matrix-input {
+  flex: 1;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #222;
+  font-family: 'Courier New', monospace;
+  font-size: 15px;
+  letter-spacing: 1px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.matrix-input:focus {
+  border-color: #999;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+.matrix-input::placeholder {
+  color: #bbb;
+}
+
+.char-count {
+  color: #bbb;
+  font-size: 13px;
+  white-space: nowrap;
+  font-family: 'Courier New', monospace;
+}
