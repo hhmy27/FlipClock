@@ -26,12 +26,12 @@ export default function FlipDigit({ value, width = 52, height = 72, fontSize = 4
     <div className="flip-digit" style={{ width, height }}>
       <div className="flip-card">
         <div className="flip-top" style={{ height: halfH }}>
-          <div className="flip-text" style={{ lineHeight: height + 'px', fontSize }}>
+          <div className="flip-text" style={{ lineHeight: height + 'px', fontSize, paddingTop: 4 }}>
             {textPrev}
           </div>
         </div>
         <div className="flip-bottom" style={{ height: halfH }}>
-          <div className="flip-text" style={{ lineHeight: height + 'px', fontSize, marginTop: -halfH }}>
+          <div className="flip-text" style={{ lineHeight: height + 'px', fontSize, marginTop: -halfH, paddingTop: 4 }}>
             {textPrev}
           </div>
         </div>
@@ -39,12 +39,12 @@ export default function FlipDigit({ value, width = 52, height = 72, fontSize = 4
         {flipping && (
           <>
             <div className="flip-top-flip" style={{ height: halfH }}>
-              <div className="flip-text" style={{ lineHeight: height + 'px', fontSize }}>
+              <div className="flip-text" style={{ lineHeight: height + 'px', fontSize, paddingTop: 4 }}>
                 {prevRef.current}
               </div>
             </div>
             <div className="flip-bottom-flip" style={{ height: halfH }}>
-              <div className="flip-text" style={{ lineHeight: height + 'px', fontSize, marginTop: -halfH }}>
+              <div className="flip-text" style={{ lineHeight: height + 'px', fontSize, marginTop: -halfH, paddingTop: 4 }}>
                 {value}
               </div>
             </div>
